@@ -1,0 +1,71 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage[english]{babel}
+\usepackage{comment}
+
+\title{Drone Vision for Road Accidents: Evaluation of State-of-the-Art Real-Time Object Detection Models}
+\author{Alessandro Bevilacqua}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{comment}
+Abstract: Briefly describe your problem, approach, and key results (no more than 300 words)
+Introduction (10%): Describe the problem, why it's important, and an overview of your approach and results
+Related Work (10%): What reading have you examined to provide context and background? Discuss published work that relates to your project. How is your approach similar or different from others?
+Data (20%): Describe the data you have used for your project. What type of data is it? Where did it come from? How much data are you working with? Did you have to do any preprocessing, filtering, or other special treatment to use this data in your project?
+Methods (20%): What method or algorithm have you used/proposed? If there are existing implementations, have you used them and how? Have you improved or modified such implementations? It may be helpful to include figures, diagrams, or tables to describe your method or compare it with other methods.
+Experiments (30%): Discuss the experiments that you performed to demonstrate that your approach solves the problem. The exact experiments will vary depending on the project, but you might compare with previously published methods, experiment with different hyperparameters or architectural choices, use visualization techniques to gain insight into how your model works, etc. You should include graphs, tables, or other figures to illustrate your experimental results.
+Conclusion (5%): Summarize your key results - what have you achieved? Are there some limitations in your work? Suggest ideas for future extensions or new applications of your work.
+References (5%)
+\end{comment}
+\begin{abstract}
+The increasing use of drones in civil applications has created new opportunities for traffic monitoring and emergency response. 
+This paper investigates the integration of computer vision techniques to enable automated detection and analysis of road accidents. 
+We initially conducted a comparative evaluation of several state-of-the-art object detection models to identify architectures that offer the best trade-off between accuracy and inference speed under limited computational resources. 
+After this assessment, \texttt{RT-DETRv2}, \texttt{RF-DETR}, and \texttt{YOLO11} were selected as the most suitable models. 
+These models, pre-trained on large-scale datasets, were then fine-tuned on a custom dataset comprising three target classes: \texttt{crashed\_car}, \texttt{person}, and \texttt{car}, to adapt them to the specific requirements of accident detection. 
+This approach ensures that the selected architectures can effectively recognize critical elements in accident scenarios. 
+Experimental results confirm significant improvements in accuracy and robustness, while also revealing challenges posed by real-world conditions such as occlusions, debris, and complex backgrounds. 
+Despite these limitations, the study demonstrates the potential of lightweight vision-based solutions for rapid and automated accident detection, paving the way for future optimizations and practical implementations in emergency scenarios.
+\end{abstract}
+
+
+
+\section{Introduction}
+While increase the accuracy of the object detection models is a goal quite 
+
+
+
+\section{Related Work}
+Here you start your introduction...
+
+
+\section{Data}
+Here you start your introduction...
+
+
+
+\section{Methods}
+Here you start your introduction...
+
+
+\section{Experiments}
+Here you start your introduction...
+
+
+\section{References}
+\begin{thebibliography}{9}
+
+\bibitem{YOLOv8}
+Jocher, G., et al. (2023). YOLOv8: Real-Time Object Detection. Available at: \url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{DroneVision}
+
+\end{thebibliography}
+
+
+
+\end{document}

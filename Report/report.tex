@@ -3,6 +3,7 @@
 \usepackage{hyperref}
 \usepackage[english]{babel}
 \usepackage{comment}
+\usepackage{xcolor}
 
 \title{Drone Vision for Road Accidents: Evaluation of State-of-the-Art Real-Time Object Detection Models}
 \author{Alessandro Bevilacqua}
@@ -11,53 +12,108 @@
 \begin{document}
 \maketitle
 
-\begin{comment}
-Abstract: Briefly describe your problem, approach, and key results (no more than 300 words)
-Introduction (10%): Describe the problem, why it's important, and an overview of your approach and results
-Related Work (10%): What reading have you examined to provide context and background? Discuss published work that relates to your project. How is your approach similar or different from others?
-Data (20%): Describe the data you have used for your project. What type of data is it? Where did it come from? How much data are you working with? Did you have to do any preprocessing, filtering, or other special treatment to use this data in your project?
-Methods (20%): What method or algorithm have you used/proposed? If there are existing implementations, have you used them and how? Have you improved or modified such implementations? It may be helpful to include figures, diagrams, or tables to describe your method or compare it with other methods.
-Experiments (30%): Discuss the experiments that you performed to demonstrate that your approach solves the problem. The exact experiments will vary depending on the project, but you might compare with previously published methods, experiment with different hyperparameters or architectural choices, use visualization techniques to gain insight into how your model works, etc. You should include graphs, tables, or other figures to illustrate your experimental results.
-Conclusion (5%): Summarize your key results - what have you achieved? Are there some limitations in your work? Suggest ideas for future extensions or new applications of your work.
-References (5%)
-\end{comment}
+
 \begin{abstract}
-The increasing use of drones in civil applications has created new opportunities for traffic monitoring and emergency response. 
-This paper investigates the integration of computer vision techniques to enable automated detection and analysis of road accidents. 
-We initially conducted a comparative evaluation of several state-of-the-art object detection models to identify architectures that offer the best trade-off between accuracy and inference speed under limited computational resources. 
-After this assessment, \texttt{RT-DETRv2}, \texttt{RF-DETR}, and \texttt{YOLO11} were selected as the most suitable models. 
-These models, pre-trained on large-scale datasets, were then fine-tuned on a custom dataset comprising three target classes: \texttt{crashed\_car}, \texttt{person}, and \texttt{car}, to adapt them to the specific requirements of accident detection. 
-This approach ensures that the selected architectures can effectively recognize critical elements in accident scenarios. 
-Experimental results confirm significant improvements in accuracy and robustness, while also revealing challenges posed by real-world conditions such as occlusions, debris, and complex backgrounds. 
-Despite these limitations, the study demonstrates the potential of lightweight vision-based solutions for rapid and automated accident detection, paving the way for future optimizations and practical implementations in emergency scenarios.
+\textcolor{red}{NO MORE 300 WORDS}\\
+The increasing use of drones in civil applications has created new opportunities for traffic monitoring and emergency response.
+This paper explores the integration of computer vision techniques to enable automated detection and analysis of road accidents.
+We first conducted a comparative evaluation of several State-Of-The-Art (SOTA) Real-Time object detection models to identify architectures that 
+offer the best trade-off between accuracy and inference speed under limited computational resources. Based on this assessment,
+RT-DETRv2, RF-DETR, and YOLO11 were selected as the most suitable models. These models, pre-trained on the large-scale COCO 
+dataset, were then fine-tuned on a custom dataset comprising three target classes: crashed car, person, and car, to adapt 
+them to the specific requirements of accident detection. This approach ensures that the selected architectures can effectively 
+recognize critical elements in accident scenarios. Experimental results confirm competitive scores using the mAP50 metric,
+while also highlighting challenges posed by real-world conditions such as occlusions, debris, and complex backgrounds. 
+Despite these limitations and the small training dataset, the study demonstrates the potential of lightweight vision-based solutions for rapid and automated 
+accident detection, paving the way for future optimizations and practical implementations in emergency scenarios. 
+The comparison of the three state-of-the-art object detection models indicates that YOLO11 offers the best balance between 
+accuracy and efficiency (INDICARE RISULTATI). Although RF-DETR slightly outperforms YOLO11 on the mAP50 metric (INDICARE RISULTATI), its significantly slower 
+processing speed makes YOLO11 the more practical choice (INDICARE RISULTATI).
 \end{abstract}
 
 
 
 \section{Introduction}
-While increase the accuracy of the object detection models is a goal quite 
-
+\textcolor{red}{Introduction (10\%): Describe the problem, why it's important, and an overview of your approach and results}\\\
+In recent years, innovation in object detection algorithms has focused not only on improving accuracy but also on enhancing 
+efficiency, with the goal of developing systems capable of operating in real-time and at high frame rates (FPS). This study
+aims to evaluate the feasibility of using state-of-the-art models that deliver top performance in the context of road accident
+detection. The objective is to determine whether it is possible to create a drone-based system for automatically detecting 
+accidents, including the number of vehicles involved and the current traffic conditions, to enable emergency services to 
+respond promptly with prior knowledge of the situation they will face. Having advance information about traffic status and 
+the number of people and vehicles involved can significantly accelerate rescue operations through better organization and 
+planning. Indeed, in many cases, emergency services are contacted by individuals who witness or are directly involved in the 
+accident, and the information provided is often inaccurate or incomplete due to the stress and shock experienced during such 
+events. This uncertainty can delay response times and hinder effective resource allocation. By leveraging automated drone-based
+detection systems, it becomes possible to deliver reliable, real-time data to emergency teams, reducing dependency on human
+reports and improving the overall efficiency of rescue operations. \\\\\
+Currently, there are several real-time object detection models, and each company or academic institution that develops 
+them claims their model represents the current state of the art. However, these claims need to be independently verified. 
+This study is important because we evaluate three well-known models in a field that is both useful and interesting (Dron Vision for Road Accodents), where 
+the trade-off between accuracy and efficiency is crucial.\\\
+This study also investigates not only the fine-tuning of these models but also linear probing (i.e.,
+freezing all the layers of the model except the last one (the head), which is responsible for making predictions) 
+using a small training dataset.\\\
+The results demonstrate that YOLO11 offers the best trade-off between accuracy and efficiency, while linear probing produced insufficient results. 
+Fine-tuning proved to be necessary for this dataset and task.
 
 
 \section{Related Work}
-Here you start your introduction...
-
+\textcolor{red}{Related Work (10\%): What reading have you examined to provide context and background? Discuss published work that relates to 
+your project. How is your approach similar or different from others?}
+The academic research on object detection models in the automotive domain is primarily focused on traffic 
+sign, vehicle, and pedestrian recognition systems for autonomous driving. While cars can accommodate powerful hardware
+(especially GPUs), the same cannot be said for drones, which face strict constraints in terms of weight, size, and 
+energy consumption.
+Fortunately, also the use of object detection models on UAVs (Unmanned Aerial Vehicles) has significantly increased in recent years,
+thanks to the availability of specialized datasets containing hundreds of thousands of frames captured by drones. 
+Among these, the most widely used is VisDrone \cite{VisDrone}. VisDrone is one of the most popular datasets for computer vision research in
+aerial scenarios. It was designed to support tasks such as:Object Detection, Object Tracking, Multi-Object Tracking, 
+Video Object Detection. The dataset includes over 250,000 images and video frames captured by drones in real-world environments with
+annotations for objects such as pedestrians, cars, bicycles, buses, trucks, and more. There are 
+complex scenes with variations in viewing angles, lighting conditions, and object density, 
+reflecting the challenges of aerial imagery.\\\
+Several computer vision algorithms have been tested on drones for traffic monitoring and post-incident scene analysis.
+For example, Muhammad Hanzla, Shuja Ali, Ahmad Jalal\cite{SmartTrafficMonitoring} tested a traffic monitoring system 
+using YOLOv5 for object detection and the Kalman Filter to ensure temporal continuity in car tracking. 
+They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\% 
 
 \section{Data}
-Here you start your introduction...
-
+\textcolor{red}{Data (20\%): Describe the data you have used for your project. What type of data is it? Where did it come from? How much data are 
+you working with? Did you have to do any preprocessing, filtering, or other special treatment to use this data in your project?}
 
 
 \section{Methods}
-Here you start your introduction...
+\textcolor{red}{Methods (20\%): What method or algorithm have you used/proposed? If there are existing implementations, have you use them and 
+how? Have you improved or modified such implementations? It may be helpful to include figures, diagrams, or tables to describe 
+your method or compare it with other methods.}
 
 
 \section{Experiments}
-Here you start your introduction...
+\textcolor{red}{Experiments (30\%): Discuss the experiments that you performed to demonstrate that your approach solves the problem. The exact 
+experiments will vary depending on the project, but you might compare with previously published methods, experiment with different 
+hyperparameters or architectural choices, use visualization techniques to gain insight into how your model works, etc. You should 
+include graphs, tables, or other figures to illustrate your experimental results. }
+Confrontare risultati ottenuti con quelli di: https://www.cell.com/heliyon/fulltext/S2405-8440(25)00812-6
+
+\section{Conclusion}
+\textcolor{red}{Conclusion (5\%) Summarize your key results - what have you achieved? Are there some limitations in your work? Suggest ideas for 
+future extensions or new applications of your work.}
 
 
 \section{References}
+\textcolor{red}{References (5\%)}
 \begin{thebibliography}{9}
+
+\bibitem{VisDrone}
+Pengfei Zhu, Longyin Wen, Dawei Du, Xiao Bian, Heng Fan, Qinghua Hu, and Haibin Ling.
+\textit{Detection and tracking meet drones challenge}.
+IEEE Transactions on Pattern Analysis and Machine Intelligence, 44(11):7380--7399, 2021.
+
+
+\bibitem{SmartTrafficMonitoring}
+Muhammad Hanzla, Shuja Ali, Ahmad Jalal.
+\textit{Smart Traffic Monitoring through Drone Images via Yolov5 and Kalman Filter, 2024}.
 
 \bibitem{YOLOv8}
 Jocher, G., et al. (2023). YOLOv8: Real-Time Object Detection. Available at: \url{https://github.com/ultralytics/ultralytics}

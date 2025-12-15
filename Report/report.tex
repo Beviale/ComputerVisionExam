@@ -19,16 +19,16 @@ The increasing use of drones in civil applications has created new opportunities
 This paper explores the integration of computer vision techniques to enable automated detection and analysis of road accidents.
 We first conducted a comparative evaluation of several State-Of-The-Art (SOTA) Real-Time object detection models to identify architectures that 
 offer the best trade-off between accuracy and inference speed under limited computational resources. Based on this assessment,
-RT-DETRv2, RF-DETR, and YOLO11 were selected as the most suitable models. These models, pre-trained on the large-scale COCO 
+RT-DETRv2, RF-DETR, and YOLOv11 were selected as the most suitable models. These models, pre-trained on the large-scale COCO 
 dataset, were then fine-tuned on a custom dataset comprising three target classes: crashed car, person, and car, to adapt 
 them to the specific requirements of accident detection. This approach ensures that the selected architectures can effectively 
 recognize critical elements in accident scenarios. Experimental results confirm competitive scores using the mAP50 metric,
 while also highlighting challenges posed by real-world conditions such as occlusions, debris, and complex backgrounds. 
 Despite these limitations and the small training dataset, the study demonstrates the potential of lightweight vision-based solutions for rapid and automated 
 accident detection, paving the way for future optimizations and practical implementations in emergency scenarios. 
-The comparison of the three state-of-the-art object detection models indicates that YOLO11 offers the best balance between 
-accuracy and efficiency (INDICARE RISULTATI). Although RF-DETR slightly outperforms YOLO11 on the mAP50 metric (INDICARE RISULTATI), its significantly slower 
-processing speed makes YOLO11 the more practical choice (INDICARE RISULTATI).
+The comparison of the three state-of-the-art object detection models indicates that YOLOv11 offers the best balance between 
+accuracy and efficiency (INDICARE RISULTATI). Although RF-DETR slightly outperforms YOLOv11 on the mAP50 metric (INDICARE RISULTATI), its significantly slower 
+processing speed makes YOLOv11 the more practical choice (INDICARE RISULTATI).
 \end{abstract}
 
 
@@ -54,7 +54,7 @@ the trade-off between accuracy and efficiency is crucial.\\\
 This study also investigates not only the fine-tuning of these models but also linear probing (i.e.,
 freezing all the layers of the model except the last one (the head), which is responsible for making predictions) 
 using a small training dataset.\\\
-The results demonstrate that YOLO11 offers the best trade-off between accuracy and efficiency, while linear probing produced insufficient results. 
+The results demonstrate that YOLOv11 offers the best trade-off between accuracy and efficiency, while linear probing produced insufficient results. 
 Fine-tuning proved to be necessary for this dataset and task.
 
 
@@ -67,8 +67,8 @@ sign, vehicle, and pedestrian recognition systems for autonomous driving. While 
 energy consumption.
 Fortunately, also the use of object detection models on UAVs (Unmanned Aerial Vehicles) has significantly increased in recent years,
 thanks to the availability of specialized datasets containing hundreds of thousands of frames captured by drones. 
-Among these, the most widely used is VisDrone \cite{VisDrone}. VisDrone is one of the most popular datasets for computer vision research in
-aerial scenarios. It was designed to support tasks such as:Object Detection, Object Tracking, Multi-Object Tracking, 
+Among these, one of the most popular is VisDrone \cite{VisDrone}. VisDrone is a dataset for computer vision research in
+aerial scenarios. It was designed to support tasks such as: Object Detection, Object Tracking, Multi-Object Tracking, and 
 Video Object Detection. The dataset includes over 250,000 images and video frames captured by drones in real-world environments with
 annotations for objects such as pedestrians, cars, bicycles, buses, trucks, and more. There are 
 complex scenes with variations in viewing angles, lighting conditions, and object density, 
@@ -79,14 +79,41 @@ using YOLOv5 for object detection and the Kalman Filter to ensure temporal conti
 They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\% 
 
 \section{Data}
+\subsection{Dataset}
 \textcolor{red}{Data (20\%): Describe the data you have used for your project. What type of data is it? Where did it come from? How much data are 
 you working with? Did you have to do any preprocessing, filtering, or other special treatment to use this data in your project?}
+To address the challenge of limited public data for aerial accident detection, a hybrid data collection strategy was adopted. 
+The goal was to build a sufficiently large and diverse dataset to enable the model to recognize a wide range of scenarios. 
+The final dataset consists of 1,000 unique images, selected for relevance and quality.
+\begin{itemize}
+    \item Real Data (80\%): 800 images extracted as single frames from publicly available videos, including urban surveillance cameras, dashcams, 
+and news footage. Selection prioritized clear, detailed images showing accident dynamics and vehicle conditions. Contextual diversity was ensured
+(urban/rural settings, various road conditions, traffic density). Although not all images are strictly aerial, this compromise was necessary due to limited availability of aerial accident footage.
+    \item Synthetic Data (20\%): 200 images generated using computer graphics to simulate drone perspectives and include controlled nighttime scenarios (50\% day, 50\% night). 
+\end{itemize}
+Special attention was given to balancing different accident types—rear-end collisions, road departures, rollovers, and frontal/side impacts—each with distinct 
+visual features. Data sources included Google Images (queries like “car crash,” “car crash caught by drone”) and YouTube.\\\
+The dataset was splitted in three parts: train (80\%) test (10\%) and validation (10\%).\\\
+The format of the bounding box representation was adapted for each object detection model:
+\begin{itemize}
+    \item YOLOv11: The YOLO standard\cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: class\_id x\_center y\_center width height.
+    \item RT-DETRv2: It uses the COCO format\cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named CocoFormatDataset was implemented. 
+    This class creates a new list of bounding boxes and converts the format from x\_center y\_center width height to x\_min y\_min width height.
+    \item RF-DETR: It also uses the COCO format and a Python script was created to convert the .txt files in a three JSON files (train/test/validation).
+\end{itemize}
+\subsection{Data Augmentation}
+The library\cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 already includes the ability to perform data augmentation on the fly: with a certain probability, 
+some operations are applied to each image retrieved from the train dataset and passed as input to the model during training. For simplicity, the default data augmentation values were used 
+(for example, brightness adjustment with a probability of 40\% or translation with a probability of 10\%), 
+with the only customization being the close-mosaic parameter.\\\
+Also the library provided by Roboflow for RF-DETR already includes data augmentation operations. In this case as well, the decision to keep the default values was chosen.
 
 
 \section{Methods}
 \textcolor{red}{Methods (20\%): What method or algorithm have you used/proposed? If there are existing implementations, have you use them and 
 how? Have you improved or modified such implementations? It may be helpful to include figures, diagrams, or tables to describe 
 your method or compare it with other methods.}
+
 
 
 \section{Experiments}
@@ -115,10 +142,20 @@ IEEE Transactions on Pattern Analysis and Machine Intelligence, 44(11):7380--739
 Muhammad Hanzla, Shuja Ali, Ahmad Jalal.
 \textit{Smart Traffic Monitoring through Drone Images via Yolov5 and Kalman Filter, 2024}.
 
-\bibitem{YOLOv8}
-Jocher, G., et al. (2023). YOLOv8: Real-Time Object Detection. Available at: \url{https://github.com/ultralytics/ultralytics}
 
-\bibitem{DroneVision}
+\bibitem{YOLOformat}
+Object Detection Datasets Overview - YOLO Format.\\\
+Available at: \url{https://docs.ultralytics.com/datasets/detect/}
+
+\bibitem{COCOformat}
+Data format - COCO Format.\\\
+Available at: \url{https://cocodataset.org/#format-data}
+
+\bibitem{DataAugmentationYOLO}
+Data Augmentation using Ultralytics YOLO.\\\
+Available at: \url{https://docs.ultralytics.com/guides/yolo-data-augmentation/}
+
+
 
 \end{thebibliography}
 

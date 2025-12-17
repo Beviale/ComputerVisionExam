@@ -105,9 +105,11 @@ The format of the bounding box representation was adapted for each object detect
 The library\cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 already includes the ability to perform data augmentation on the fly: with a certain probability, 
 some operations are applied to each image retrieved from the train dataset and passed as input to the model during training. For simplicity, the default data augmentation values were used 
 (for example, brightness adjustment with a probability of 40\% or translation with a probability of 10\%), 
-with the only customization being the close-mosaic parameter.\\\
+with the only customization being the \emph{close-mosaic} parameter.\\\
 Also the library provided by Roboflow for RF-DETR already includes data augmentation operations. In this case as well, the decision to keep the default values was chosen.
-
+The RT-DETRv2 implementation used (provided by the Hugging Face library) does not include any data augmentation operations by default, which could pose a problem for ensuring a correct and fair comparison.
+For this reason, we decided to train it also with the \emph{Albumentations} library. Albumentations is a fast and flexible image augmentation library widely used in computer vision tasks. 
+It provides a rich set of transformations such as rotations, flips, color adjustments, and geometric distortions, which helps improve model robustness and generalization.
 
 \section{Methods}
 \textcolor{red}{Methods (20\%): What method or algorithm have you used/proposed? If there are existing implementations, have you use them and 

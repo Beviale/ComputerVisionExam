@@ -4,6 +4,7 @@
 \usepackage[english]{babel}
 \usepackage{comment}
 \usepackage{xcolor}
+\usepackage{graphicx}
 
 \title{Drone Vision for Road Accidents: Evaluation of State-of-the-Art Real-Time Object Detection Models}
 \author{Alessandro Bevilacqua}
@@ -14,7 +15,6 @@
 
 
 \begin{abstract}
-\textcolor{red}{NO MORE 300 WORDS}\\
 The increasing use of drones in civil applications has created new opportunities for traffic monitoring and emergency response.
 This paper explores the integration of computer vision techniques to enable automated detection and analysis of road accidents.
 We first conducted a comparative evaluation of several State-Of-The-Art (SOTA) Real-Time object detection models to identify architectures that 
@@ -34,7 +34,6 @@ processing speed makes YOLOv11 the more practical choice (INDICARE RISULTATI).
 
 
 \section{Introduction}
-\textcolor{red}{Introduction (10\%): Describe the problem, why it's important, and an overview of your approach and results}\\\
 In recent years, innovation in object detection algorithms has focused not only on improving accuracy but also on enhancing 
 efficiency, with the goal of developing systems capable of operating in real-time and at high frame rates (FPS). This study
 aims to evaluate the feasibility of using state-of-the-art models that deliver top performance in the context of road accident
@@ -59,8 +58,6 @@ Fine-tuning proved to be necessary for this dataset and task.
 
 
 \section{Related Work}
-\textcolor{red}{Related Work (10\%): What reading have you examined to provide context and background? Discuss published work that relates to 
-your project. How is your approach similar or different from others?}
 The academic research on object detection models in the automotive domain is primarily focused on traffic 
 sign, vehicle, and pedestrian recognition systems for autonomous driving. While cars can accommodate powerful hardware
 (especially GPUs), the same cannot be said for drones, which face strict constraints in terms of weight, size, and 
@@ -74,14 +71,12 @@ annotations for objects such as pedestrians, cars, bicycles, buses, trucks, and 
 complex scenes with variations in viewing angles, lighting conditions, and object density, 
 reflecting the challenges of aerial imagery.\\\
 Several computer vision algorithms have been tested on drones for traffic monitoring and post-incident scene analysis.
-For example, Muhammad Hanzla, Shuja Ali, Ahmad Jalal\cite{SmartTrafficMonitoring} tested a traffic monitoring system 
+For example, Muhammad Hanzla, Shuja Ali, Ahmad Jalal \cite{SmartTrafficMonitoring} tested a traffic monitoring system 
 using YOLOv5 for object detection and the Kalman Filter to ensure temporal continuity in car tracking. 
 They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\% 
 
 \section{Data}
 \subsection{Dataset}
-\textcolor{red}{Data (20\%): Describe the data you have used for your project. What type of data is it? Where did it come from? How much data are 
-you working with? Did you have to do any preprocessing, filtering, or other special treatment to use this data in your project?}
 To address the challenge of limited public data for aerial accident detection, a hybrid data collection strategy was adopted. 
 The goal was to build a sufficiently large and diverse dataset to enable the model to recognize a wide range of scenarios. 
 The final dataset consists of 1,000 unique images, selected for relevance and quality.
@@ -97,24 +92,69 @@ The dataset was splitted in three parts: train (80\%) test (10\%) and validation
 The format of the bounding box representation was adapted for each object detection model:
 \begin{itemize}
     \item YOLOv11: The YOLO standard\cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: class\_id x\_center y\_center width height.
-    \item RT-DETRv2: It uses the COCO format\cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named CocoFormatDataset was implemented. 
+    \item RT-DETRv2: It uses the COCO format \cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named CocoFormatDataset was implemented. 
     This class creates a new list of bounding boxes and converts the format from x\_center y\_center width height to x\_min y\_min width height.
     \item RF-DETR: It also uses the COCO format and a Python script was created to convert the .txt files in a three JSON files (train/test/validation).
 \end{itemize}
 \subsection{Data Augmentation}
-The library\cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 already includes the ability to perform data augmentation on the fly: with a certain probability, 
+The library \cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 already includes the ability to perform data augmentation on the fly: with a certain probability, 
 some operations are applied to each image retrieved from the train dataset and passed as input to the model during training. For simplicity, the default data augmentation values were used 
 (for example, brightness adjustment with a probability of 40\% or translation with a probability of 10\%), 
 with the only customization being the \emph{close-mosaic} parameter.\\\
 Also the library provided by Roboflow for RF-DETR already includes data augmentation operations. In this case as well, the decision to keep the default values was chosen.
 The RT-DETRv2 implementation used (provided by the Hugging Face library) does not include any data augmentation operations by default, which could pose a problem for ensuring a correct and fair comparison.
 For this reason, we decided to train it also with the \emph{Albumentations} library. Albumentations is a fast and flexible image augmentation library widely used in computer vision tasks. 
-It provides a rich set of transformations such as rotations, flips, color adjustments, and geometric distortions, which helps improve model robustness and generalization.
+It provides a rich set of transformations such as rotations, flips, color adjustments, and geometric distortions, which improve model robustness and generalization.
 
 \section{Methods}
-\textcolor{red}{Methods (20\%): What method or algorithm have you used/proposed? If there are existing implementations, have you use them and 
-how? Have you improved or modified such implementations? It may be helpful to include figures, diagrams, or tables to describe 
-your method or compare it with other methods.}
+\subsection{YOLOv11}
+The YOLO framework revolutionized object detection by introducing a unified neural network architecture that
+simultaneously handles both bounding box regression and object classification tasks. This integrated approach
+marked a significant departure from traditional two-stage detection methods, offering end-to-end training capabilities
+through its fully differentiable design.\\\
+At its core, the YOLO architecture consists of three fundamental components. First, the backbone serves as the primary
+feature extractor, utilizing convolutional neural networks to transform raw image data into multi-scale feature maps.
+Second, the neck component acts as an intermediate processing stage, employing specialized layers to aggregate
+and enhance feature representations across different scales. Third, the head component functions as the prediction
+mechanism, generating the final outputs for object localization and classification based on the refined feature maps.\\\
+YOLOv11 is the latest stable release in the YOLO series developed by Ultralytics, building on the advancements of its predecessors, particularly YOLOv8. 
+This version introduces five scaled models, ranging from Nano to Extra Large, designed to meet different application needs. Each model features a backbone of varying size and complexity. Since our priority is speed, we have chosen the Nano version, as it is the fastest among them.\\\
+YOLOv11 introduces several notable enhancements over previous versions \cite{YOLOv11Architecture1}. One of the key additions is the \emph{C2PSA} module (Cross-Stage Partial with Self-Attention).
+This component integrates the efficiency of cross-stage partial networks with the ability of self-attention to model long-range dependencies, 
+allowing the network to better capture contextual relationships across layers. This improvement significantly boosts detection performance, particularly 
+for small or heavily occluded objects. Furthermore, YOLOv11 replaces the former C2f block with the new \emph{C3k2} design—a specialized CSP bottleneck that employs
+two consecutive 3×3 convolutions rather than the single large convolution used in YOLOv8. By leveraging smaller kernels in sequence, this architecture achieves a 
+balance between accuracy and computational efficiency, resulting in faster inference without sacrificing precision.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/YOLOv11Architecture.png}
+    \caption{YOLOv11 architecture overview}
+    \label{fig:my_label}
+\end{figure}
+
+\subsection{RT-DETRv2}
+The introduction of DETR (DEtection TRansformer) represented a major paradigm shift in object detection. 
+Instead of relying on traditional anchor-based methods, DETR reformulated detection as a set prediction task, 
+leveraging global attention and bipartite matching to directly generate object queries. While this approach is 
+conceptually elegant, it suffers from slow convergence and struggles with small objects due to its dependence on 
+global attention mechanisms.RT-DETRv2 was designed to overcome these limitations. It incorporates deformable attention, hybrid encoding, denoising, query-based decoding, 
+and other refinements to achieve real-time performance without anchor heuristics.\\\
+The RT-DETRv2 architecture can be divided into five main components: the CNN backbone, hybrid encoder, denoising task, query selection, and decoder \cite{RTDETRv2Architecture1}. \\\
+We have chosen the small version of the model which is based on the ResNet18 backbone.\\\
+The hybrid encoder is composed of an encoder and multiple fusion pathways. Unlike applying attention across all scales, the encoder focuses self-attention exclusively on the lowest-resolution feature map, which carries the richest semantic information.\\\
+When the denoising task is enabled, the model takes certain ground truth images and labels and deliberately alters 
+them slightly to create denoising queries. The denoising queries remove the need for matching since they directly 
+correlate to the ground truth bounding boxes and labels. The denoising queries will have their own loss computed separately from the main queries.\\\
+The decoder is composed of six sequential blocks. They process query embeddings, query bounding boxes, encoder outputs, and attention masks as inputs, and produce predictions for object classes and bounding boxes as their output.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/RTDetrv2Architecture.png}
+    \caption{RT-DETRv2 architecture overview}
+    \label{fig:my_label}
+\end{figure}
+
+\subsection{RF-DETR}
+
 
 
 
@@ -130,8 +170,6 @@ Confrontare risultati ottenuti con quelli di: https://www.cell.com/heliyon/fullt
 future extensions or new applications of your work.}
 
 
-\section{References}
-\textcolor{red}{References (5\%)}
 \begin{thebibliography}{9}
 
 \bibitem{VisDrone}
@@ -157,6 +195,19 @@ Available at: \url{https://cocodataset.org/#format-data}
 Data Augmentation using Ultralytics YOLO.\\\
 Available at: \url{https://docs.ultralytics.com/guides/yolo-data-augmentation/}
 
+\bibitem{DataAugmentationYOLO}
+Data Augmentation using Ultralytics YOLO.\\\
+Available at: \url{https://docs.ultralytics.com/guides/yolo-data-augmentation/}
+
+\bibitem{YOLOv11Architecture1}
+Nidhal Jegham, Chan Young Koh, Marwan F. Abdelatti, and Abdeltawab Hendawi.
+\textit{Evaluating the Evolution of YOLO (You Only Look Once) Models: A Comprehensive Benchmark Study of YOLO11 and Its Predecessors}.
+arXiv preprint arXiv:2411.00201, October 2024. DOI:10.48550/arXiv.2411.00201.
+
+\bibitem{RTDETRv2Architecture1}
+Ethan Qi Yang Chua and Jen Hong TAN.
+\textit{RT‑DETRv2 Explained in 8 Illustrations}.
+arXiv preprint arXiv:2509.01241, September 2025. DOI:10.48550/arXiv.2509.01241.
 
 
 \end{thebibliography}

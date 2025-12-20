@@ -1,10 +1,13 @@
-\documentclass[a4paper,12pt]{article}
+\documentclass[conference]{IEEEtran} % or use 'article' for a generic paper
 \usepackage[utf8]{inputenc}
 \usepackage{hyperref}
 \usepackage[english]{babel}
 \usepackage{comment}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\usepackage[section]{placeins}
+
+
 
 \title{Drone Vision for Road Accidents: Evaluation of State-of-the-Art Real-Time Object Detection Models}
 \author{Alessandro Bevilacqua}
@@ -91,7 +94,7 @@ visual features. Data sources included Google Images (queries like “car crash,
 The dataset was splitted in three parts: train (80\%) test (10\%) and validation (10\%).\\\
 The format of the bounding box representation was adapted for each object detection model:
 \begin{itemize}
-    \item YOLOv11: The YOLO standard\cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: class\_id x\_center y\_center width height.
+    \item YOLOv11: The YOLO standard \cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: class\_id x\_center y\_center width height.
     \item RT-DETRv2: It uses the COCO format \cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named CocoFormatDataset was implemented. 
     This class creates a new list of bounding boxes and converts the format from x\_center y\_center width height to x\_min y\_min width height.
     \item RF-DETR: It also uses the COCO format and a Python script was created to convert the .txt files in a three JSON files (train/test/validation).
@@ -127,7 +130,7 @@ two consecutive 3×3 convolutions rather than the single large convolution used 
 balance between accuracy and computational efficiency, resulting in faster inference without sacrificing precision.
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/YOLOv11Architecture.png}
+    \includegraphics[width=0.95\columnwidth]{images/YOLOv11Architecture.png}
     \caption{YOLOv11 architecture overview}
     \label{fig:my_label}
 \end{figure}
@@ -137,10 +140,11 @@ The introduction of DETR (DEtection TRansformer) represented a major paradigm sh
 Instead of relying on traditional anchor-based methods, DETR reformulated detection as a set prediction task, 
 leveraging global attention and bipartite matching to directly generate object queries. While this approach is 
 conceptually elegant, it suffers from slow convergence and struggles with small objects due to its dependence on 
-global attention mechanisms.RT-DETRv2 was designed to overcome these limitations. It incorporates deformable attention, hybrid encoding, denoising, query-based decoding, 
+global attention mechanisms.\\\
+RT-DETRv2 was designed to overcome these limitations. It incorporates deformable attention, hybrid encoding, denoising, query-based decoding, 
 and other refinements to achieve real-time performance without anchor heuristics.\\\
 The RT-DETRv2 architecture can be divided into five main components: the CNN backbone, hybrid encoder, denoising task, query selection, and decoder \cite{RTDETRv2Architecture1}. \\\
-We have chosen the small version of the model which is based on the ResNet18 backbone.\\\
+We have chosen the smallest version of the model which is based on the ResNet18 backbone.\\\
 The hybrid encoder is composed of an encoder and multiple fusion pathways. Unlike applying attention across all scales, the encoder focuses self-attention exclusively on the lowest-resolution feature map, which carries the richest semantic information.\\\
 When the denoising task is enabled, the model takes certain ground truth images and labels and deliberately alters 
 them slightly to create denoising queries. The denoising queries remove the need for matching since they directly 
@@ -148,22 +152,135 @@ correlate to the ground truth bounding boxes and labels. The denoising queries w
 The decoder is composed of six sequential blocks. They process query embeddings, query bounding boxes, encoder outputs, and attention masks as inputs, and produce predictions for object classes and bounding boxes as their output.
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/RTDetrv2Architecture.png}
+    \includegraphics[width=0.95\columnwidth]{images/RTDetrv2Architecture.png}
     \caption{RT-DETRv2 architecture overview}
     \label{fig:my_label}
 \end{figure}
 
 \subsection{RF-DETR}
-
-
+RF-DETR is an object detection model developed by Roboflow \cite{RFDETRArchitecture1}. It is the most recent among all models tested in this comparison, having been introduced only a few months ago.\\\
+RF-DETR was designed to overcome the limitations of both Vision-Language Models (VLMs) and standard object detection models. VLMs, such as GroundingDINO,
+are highly general and powerful but computationally heavy, slow, and unsuitable for real-time applications. 
+On the other hand, traditional detectors like YOLO are fast and efficient but often over-specialized 
+for benchmarks like COCO, resulting in poor generalization to new domains. RF-DETR combines the strengths of both approaches: 
+it retains the transformer-based detection architecture for accuracy while leveraging Neural Architecture Search (NAS) 
+to create lightweight, real-time models that approach the flexibility of VLMs without their computational cost.
+The architecture employs a DINOv2 vision transformer backbone that has been pre-trained using self-supervised learning, giving it strong generalization capabilities across domains.
+The architecture follows a streamlined sequence of stages. First, a DINOv2 backbone extracts single-scale features from 
+the input image. Unlike conventional CNNs that construct hierarchical feature pyramids, RF-DETR operates on a unified feature 
+representation. These features are then processed by a transformer-based encoder-decoder equipped with deformable attention.
+Finally, the decoder leverages learned object queries to predict all objects in parallel, removing the need for anchor boxes or 
+non-maximum suppression.\\\
+In this case, the “Nano” version of the model was selected as the most appropriate choice for our objectives.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{images/RFDetrArchitecture.png}
+    \caption{RF-DETR architecture overview}
+    \label{fig:my_label}
+\end{figure}
 
 
 \section{Experiments}
 \textcolor{red}{Experiments (30\%): Discuss the experiments that you performed to demonstrate that your approach solves the problem. The exact 
 experiments will vary depending on the project, but you might compare with previously published methods, experiment with different 
 hyperparameters or architectural choices, use visualization techniques to gain insight into how your model works, etc. You should 
-include graphs, tables, or other figures to illustrate your experimental results. }
-Confrontare risultati ottenuti con quelli di: https://www.cell.com/heliyon/fulltext/S2405-8440(25)00812-6
+include graphs, tables, or other figures to illustrate your experimental results. Confrontare risultati ottenuti con quelli di: https://www.cell.com/heliyon/fulltext/S2405-8440(25)00812-6}
+To run the evaluations, we used Google Colab notebooks on a virtual machine equipped with an NVIDIA T4 GPU.
+Following the official fine-tuning guidelines for these models, we applied a consistent set of hyperparameters across all of them.
+\begin{itemize}
+    \item learning rate = 5e-5
+    \item number of epochs = 50
+    \item Early stopping patience = 5
+\end{itemize}
+All other parameters were either left at their default values or configured according to the official fine-tuning examples provided by the model developers.
+\subsection{YOLOv11}
+\subsubsection{Fine Tuning}
+After fine-tuning, the model achieved a precision of 0.799, a recall of 0.670, and an overall mAP@50 of \textbf{0.734}, while the stricter metric mAP@50–95 reached 0.379.
+Looking at per-class results, the model performed best on the “crashed car” category with an AP@50 of 0.8747, followed by “car” at 0.7096, and “person” at 0.6169, giving an average AP@50 of approximately 0.73.
+The average processing times were as follows: preprocessing took 8.56 ms, inference 8.33 ms, loss computation 0.0012 ms, and postprocessing 2.12 ms, confirming that the model operates efficiently in near real-time conditions.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{images/PR_curve_YOLOV11.png}
+    \caption{YOLOv11 Precision-Recall curves at IoU=50 (Fine Tuning)}
+    \label{fig:my_label}
+\end{figure}
+\subsubsection{Linear Probing}
+The performance achieved through linear probing is noticeably lower than that obtained with full fine-tuning.
+While fine-tuning delivered an mAP@50 of approximately 0.734, linear probing reached only \textbf{0.591}, with a stricter mAP@50–95 of 0.291 compared to 0.379 in fine-tuning. 
+Similarly, per-class AP@50 values are consistently lower: “crashed car” dropped from 0.8747 to 0.7370, “car” from 0.7096 to 0.5860, and “person” from 0.6169 to 0.4495. 
+These results confirm that fine-tuning significantly improves both overall accuracy and per-class performance, making it the preferred approach for achieving robust
+detection.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\columnwidth]{images/PR_curve_YOLOV11LB.png}
+     \caption{YOLOv11 Precision-Recall curves at IoU=50 (Linear Probing)}
+    \label{fig:my_label}
+\end{figure}
+
+
+\subsection{RT-DETRv2}
+\subsubsection{Fine Tuning}
+The model, using the \emph{Albumentations} library for slight data augmentation, achieved an overall mAP@50 of \textbf{0.746}, with per-class performance as follows: crashed car – 0.802, person – 0.778, and car – 0.658. These values indicate moderate accuracy across all categories.
+In terms of efficiency, the average processing times per image were 61.64 ms for inference, 43.50 ms for preprocessing, and 3.51 ms for postprocessing.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_CrashedCar_RTDETRv2.png}
+    \caption{RT-DETRv2 Precision-Recall curve for "Crashed car" class at IoU=50 (Fine Tuning)}
+    \label{fig:my_label_1}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_Car_RTDETRv2.png}
+    \caption{RT-DETRv2 Precision-Recall curve for "Car" class at IoU=50 (Fine Tuning)}
+    \label{fig:my_label_2}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_Person_RTDETRv2.png}
+    \caption{RT-DETRv2 Precision-Recall curve for "Person" class at IoU=50 (Fine Tuning)}
+    \label{fig:my_label_3}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Linear Probing}
+The linear probing approach for RT-DETRv2 achieved an overall mAP@50 of 0.\textbf{0.658}, with per-class results of crashed car – 0.766, car – 0.671, and person – 0.537. 
+While these results are lower than those obtained through full fine-tuning of RT-DETRv2 (which reached an mAP@50 of 0.746), 
+they still outperform the linear probing results of YOLOv11, confirming that RT-DETRv2 maintains a stronger baseline even without extensive training.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Cruve_CrashedCar_RTDETRv2_LB.png}
+    \caption{RT-DETRv2 Precision-Recall curve for "Crashed car" class at IoU=50 (Linear Probing)}
+    \label{fig:my_label_1}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_Car_RTDETRv2_LB.png}
+    \caption{RT-DETRv2 Precision-Recall curve for "Car" class at IoU=50 (Linear Probing)}
+    \label{fig:my_label_2}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_Person_RTDETRv2_LB.png}
+    \caption{RT-DETRv2 Precision-Recall curve for "Person" class at IoU=50 (Linear Probing)}
+    \label{fig:my_label_3}
+\end{figure}
+\FloatBarrier
+
+
+
+
+
+
+\subsection{RF-DETR}
+\subsubsection{Fine Tuning}
+
+\subsubsection{Linear Probing}
+
+
+\subsection{Previously published comparisons}
+
 
 \section{Conclusion}
 \textcolor{red}{Conclusion (5\%) Summarize your key results - what have you achieved? Are there some limitations in your work? Suggest ideas for 
@@ -209,6 +326,10 @@ Ethan Qi Yang Chua and Jen Hong TAN.
 \textit{RT‑DETRv2 Explained in 8 Illustrations}.
 arXiv preprint arXiv:2509.01241, September 2025. DOI:10.48550/arXiv.2509.01241.
 
+\bibitem{RFDETRArchitecture1}
+Isaac Robinson, Peter Robicheaux, Matvei Popov, Deva Ramanan, and Neehar Peri.
+\textit{RF‑DETR: Neural Architecture Search for Real‑Time Detection Transformers}.
+arXiv preprint arXiv:2511.09554, November 2025. DOI: 10.48550/arXiv.2511.09554.
 
 \end{thebibliography}
 

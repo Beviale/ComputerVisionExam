@@ -19,19 +19,19 @@
 
 \begin{abstract}
 The increasing use of drones in civil applications has created new opportunities for traffic monitoring and emergency response.
-This paper explores the integration of computer vision techniques to enable automated detection and analysis of road accidents.
+This paper explores the integration of computer vision techniques to enable automated detection and analysis of road accidents using drones.
 We first conducted a comparative evaluation of several State-Of-The-Art (SOTA) Real-Time object detection models to identify architectures that 
 offer the best trade-off between accuracy and inference speed under limited computational resources. Based on this assessment,
 RT-DETRv2, RF-DETR, and YOLOv11 were selected as the most suitable models. These models, pre-trained on the large-scale COCO 
 dataset, were then fine-tuned on a custom dataset comprising three target classes: crashed car, person, and car, to adapt 
 them to the specific requirements of accident detection. This approach ensures that the selected architectures can effectively 
-recognize critical elements in accident scenarios. Experimental results confirm competitive scores using the mAP50 metric,
+recognize critical elements in accident scenarios. Experimental results confirm competitive scores using the mAP@50 metric,
 while also highlighting challenges posed by real-world conditions such as occlusions, debris, and complex backgrounds. 
 Despite these limitations and the small training dataset, the study demonstrates the potential of lightweight vision-based solutions for rapid and automated 
 accident detection, paving the way for future optimizations and practical implementations in emergency scenarios. 
 The comparison of the three state-of-the-art object detection models indicates that YOLOv11 offers the best balance between 
-accuracy and efficiency (INDICARE RISULTATI). Although RF-DETR slightly outperforms YOLOv11 on the mAP50 metric (INDICARE RISULTATI), its significantly slower 
-processing speed makes YOLOv11 the more practical choice (INDICARE RISULTATI).
+accuracy and efficiency (mAP@50: 0.734, inference: 19.01 ms). Although RF-DETR slightly outperforms YOLOv11 on the mAP@50 metric (0.824), its significantly slower 
+processing speed (152.53 ms) makes YOLOv11 the more practical choice.
 \end{abstract}
 
 
@@ -61,8 +61,8 @@ Fine-tuning proved to be necessary for this dataset and task.
 
 
 \section{Related Work}
-The academic research on object detection models in the automotive domain is primarily focused on traffic 
-sign, vehicle, and pedestrian recognition systems for autonomous driving. While cars can accommodate powerful hardware
+Academic research on object detection models in the automotive domain primarily focuses on traffic sign, vehicle, and pedestrian recognition systems for autonomous driving.
+While cars can accommodate powerful hardware
 (especially GPUs), the same cannot be said for drones, which face strict constraints in terms of weight, size, and 
 energy consumption.
 Fortunately, also the use of object detection models on UAVs (Unmanned Aerial Vehicles) has significantly increased in recent years,
@@ -74,34 +74,33 @@ annotations for objects such as pedestrians, cars, bicycles, buses, trucks, and 
 complex scenes with variations in viewing angles, lighting conditions, and object density, 
 reflecting the challenges of aerial imagery.\\\
 Several computer vision algorithms have been tested on drones for traffic monitoring and post-incident scene analysis.
-For example, Muhammad Hanzla, Shuja Ali, Ahmad Jalal \cite{SmartTrafficMonitoring} tested a traffic monitoring system 
+For example, Muhammad Hanzla, Shuja Ali, and Ahmad Jalal \cite{SmartTrafficMonitoring} tested a traffic monitoring system 
 using YOLOv5 for object detection and the Kalman Filter to ensure temporal continuity in car tracking. 
-They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\% 
+They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\%.
 
 \section{Data}
 \subsection{Dataset}
-To address the challenge of limited public data for aerial accident detection, a hybrid data collection strategy was adopted. 
-The goal was to build a sufficiently large and diverse dataset to enable the model to recognize a wide range of scenarios. 
-The final dataset consists of 1,000 unique images, selected for relevance and quality.
+To address the challenge of limited public data for aerial accident detection, we adopted a hybrid data collection strategy. The goal was to build a sufficiently large and diverse dataset to enable the model to recognize a wide range of scenarios. 
+The final dataset consists of 1,000 unique images, selected for relevance and quality:
 \begin{itemize}
-    \item Real Data (80\%): 800 images extracted as single frames from publicly available videos, including urban surveillance cameras, dashcams, 
+    \item Real Data (80\%): 800 images were extracted as single frames from publicly available videos, including urban surveillance cameras, dashcams, 
 and news footage. Selection prioritized clear, detailed images showing accident dynamics and vehicle conditions. Contextual diversity was ensured
 (urban/rural settings, various road conditions, traffic density). Although not all images are strictly aerial, this compromise was necessary due to limited availability of aerial accident footage.
-    \item Synthetic Data (20\%): 200 images generated using computer graphics to simulate drone perspectives and include controlled nighttime scenarios (50\% day, 50\% night). 
+    \item Synthetic Data (20\%): 200 images were generated using computer graphics to simulate drone perspectives and include controlled nighttime scenarios (50\% day, 50\% night). 
 \end{itemize}
-Special attention was given to balancing different accident types—rear-end collisions, road departures, rollovers, and frontal/side impacts—each with distinct 
-visual features. Data sources included Google Images (queries like “car crash,” “car crash caught by drone”) and YouTube.\\\
-The dataset was splitted in three parts: train (80\%) test (10\%) and validation (10\%).\\\
-The format of the bounding box representation was adapted for each object detection model:
+Special attention was given to balancing different accident types (rear-end collisions, road departures, rollovers, and frontal/side impacts), each with distinct visual 
+features. Data sources included Google Images (queries such as ‘car crash,’ ‘car crash caught by drone’) and YouTube.\\\
+The dataset was split into three parts: train (80\%), test (10\%), and validation (10\%).\\\
+The bounding box format was adapted for each object detection model:
 \begin{itemize}
-    \item YOLOv11: The YOLO standard \cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: class\_id x\_center y\_center width height.
-    \item RT-DETRv2: It uses the COCO format \cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named CocoFormatDataset was implemented. 
-    This class creates a new list of bounding boxes and converts the format from x\_center y\_center width height to x\_min y\_min width height.
-    \item RF-DETR: It also uses the COCO format and a Python script was created to convert the .txt files in a three JSON files (train/test/validation).
+    \item YOLOv11: The YOLO standard \cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: "class\_id x\_center y\_center width height".
+    \item RT-DETRv2: It uses the COCO format \cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named \emph{CocoFormatDataset} was implemented. 
+    This class creates a new list of bounding boxes and converts the format from "x\_center y\_center width height" to "x\_min y\_min width height".
+    \item RF-DETR: It also uses the COCO format, and a Python script was created to convert the .txt files into three JSON files (train/test/validation).
 \end{itemize}
 \subsection{Data Augmentation}
-The library \cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 already includes the ability to perform data augmentation on the fly: with a certain probability, 
-some operations are applied to each image retrieved from the train dataset and passed as input to the model during training. For simplicity, the default data augmentation values were used 
+The library \cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 already includes the ability to perform data augmentation on-the-fly: with a certain probability, 
+some operations are applied to each image retrieved from the training dataset and passed as input to the model during training. For simplicity, the default data augmentation values were used 
 (for example, brightness adjustment with a probability of 40\% or translation with a probability of 10\%), 
 with the only customization being the \emph{close-mosaic} parameter.\\\
 Also the library provided by Roboflow for RF-DETR already includes data augmentation operations. In this case as well, the decision to keep the default values was chosen.
@@ -121,7 +120,7 @@ Second, the neck component acts as an intermediate processing stage, employing s
 and enhance feature representations across different scales. Third, the head component functions as the prediction
 mechanism, generating the final outputs for object localization and classification based on the refined feature maps.\\\
 YOLOv11 is the latest stable release in the YOLO series developed by Ultralytics, building on the advancements of its predecessors, particularly YOLOv8. 
-This version introduces five scaled models, ranging from Nano to Extra Large, designed to meet different application needs. Each model features a backbone of varying size and complexity. Since our priority is speed, we have chosen the Nano version, as it is the fastest among them.\\\
+This version introduces five scaled models, ranging from Nano to Extra Large, designed to meet different application needs. Each model features a backbone of varying size and complexity. Since our priority is speed, we selected the Nano version, as it is the fastest among them.\\\
 YOLOv11 introduces several notable enhancements over previous versions \cite{YOLOv11Architecture1}. One of the key additions is the \emph{C2PSA} module (Cross-Stage Partial with Self-Attention).
 This component integrates the efficiency of cross-stage partial networks with the ability of self-attention to model long-range dependencies, 
 allowing the network to better capture contextual relationships across layers. This improvement significantly boosts detection performance, particularly 
@@ -144,12 +143,12 @@ global attention mechanisms.\\\
 RT-DETRv2 was designed to overcome these limitations. It incorporates deformable attention, hybrid encoding, denoising, query-based decoding, 
 and other refinements to achieve real-time performance without anchor heuristics.\\\
 The RT-DETRv2 architecture can be divided into five main components: the CNN backbone, hybrid encoder, denoising task, query selection, and decoder \cite{RTDETRv2Architecture1}. \\\
-We have chosen the smallest version of the model which is based on the ResNet18 backbone.\\\
+We selected the smallest version of the model which is based on the ResNet18 backbone.\\\
 The hybrid encoder is composed of an encoder and multiple fusion pathways. Unlike applying attention across all scales, the encoder focuses self-attention exclusively on the lowest-resolution feature map, which carries the richest semantic information.\\\
 When the denoising task is enabled, the model takes certain ground truth images and labels and deliberately alters 
 them slightly to create denoising queries. The denoising queries remove the need for matching since they directly 
 correlate to the ground truth bounding boxes and labels. The denoising queries will have their own loss computed separately from the main queries.\\\
-The decoder is composed of six sequential blocks. They process query embeddings, query bounding boxes, encoder outputs, and attention masks as inputs, and produce predictions for object classes and bounding boxes as their output.
+The decoder is composed of six sequential blocks. These blocks process query embeddings, query bounding boxes, encoder outputs, and attention masks as inputs, and produce predictions for object classes and bounding boxes as outputs.
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.95\columnwidth]{images/RTDetrv2Architecture.png}
@@ -181,22 +180,18 @@ Also in this case, the “Nano” version of the model was selected as the most 
 
 
 \section{Experiments}
-\textcolor{red}{Experiments (30\%): Discuss the experiments that you performed to demonstrate that your approach solves the problem. The exact 
-experiments will vary depending on the project, but you might compare with previously published methods, experiment with different 
-hyperparameters or architectural choices, use visualization techniques to gain insight into how your model works, etc. You should 
-include graphs, tables, or other figures to illustrate your experimental results. Confrontare risultati ottenuti con quelli di: https://www.cell.com/heliyon/fulltext/S2405-8440(25)00812-6}
-To run the evaluations, we used Google Colab notebooks on a virtual machine equipped with an NVIDIA T4 GPU.
+To run the evaluations, we used Google Colab notebooks on a virtual machine equipped with an \textbf{NVIDIA T4 GPU}.
 Following the official fine-tuning guidelines for these models, we applied a consistent set of hyperparameters across all of them.
 \begin{itemize}
-    \item learning rate = 5e-5
-    \item number of epochs = 50
+    \item Learning rate = 5e-5 (fine-tuning), 1e-4 (linear probing)
+    \item Number of epochs = 50
     \item Early stopping patience = 5
 \end{itemize}
 All other parameters were either left at their default values or configured according to the official fine-tuning examples provided by the model developers.
 \subsection{YOLOv11}
 \subsubsection{Fine Tuning}
 After fine-tuning, the model achieved a precision of 0.799, a recall of 0.670, and an overall mAP@50 of \textbf{0.734}, while the stricter metric mAP@50–95 reached 0.379.
-Looking at per-class results, the model performed best on the “crashed car” category with an AP@50 of 0.8747, followed by “car” at 0.7096, and “person” at 0.6169, giving an average AP@50 of approximately 0.73.
+Looking at per-class results, the model performed best on the “crashed car” category with an AP@50 of 0.875, followed by “car” at 0.710, and “person” at 0.617.
 The average processing times were as follows: preprocessing took 8.56 ms, inference 8.33 ms, loss computation 0.0012 ms, and postprocessing 2.12 ms, confirming that the model operates efficiently in near real-time conditions.
 \begin{figure}[h]
     \centering
@@ -207,7 +202,7 @@ The average processing times were as follows: preprocessing took 8.56 ms, infere
 \subsubsection{Linear Probing}
 The performance achieved through linear probing is noticeably lower than that obtained with full fine-tuning.
 While fine-tuning delivered an mAP@50 of approximately 0.734, linear probing reached only \textbf{0.591}, with a stricter mAP@50–95 of 0.291 compared to 0.379 in fine-tuning. 
-Similarly, per-class AP@50 values are consistently lower: “crashed car” dropped from 0.8747 to 0.7370, “car” from 0.7096 to 0.5860, and “person” from 0.6169 to 0.4495. 
+Similarly, per-class AP@50 values are consistently lower: “crashed car” dropped from 0.875 to 0.737, “car” from 0.710 to 0.586, and “person” from 0.617 to 0.449. 
 These results confirm that fine-tuning significantly improves both overall accuracy and per-class performance, making it the preferred approach for achieving robust
 detection.
 \begin{figure}[h]
@@ -216,11 +211,12 @@ detection.
      \caption{YOLOv11 Precision-Recall curves at IoU=50 (Linear Probing)}
     \label{fig:my_label}
 \end{figure}
+\FloatBarrier
 
 
 \subsection{RT-DETRv2}
 \subsubsection{Fine Tuning}
-The model, using the \emph{Albumentations} library for slight data augmentation, achieved an overall mAP@50 of \textbf{0.746}, with per-class performance as follows: crashed car – 0.802, person – 0.778, and car – 0.658. These values indicate moderate accuracy across all categories.
+The model, using the \emph{Albumentations} library for slight data augmentation, achieved an overall mAP@50 of \textbf{0.746}, with per-class performance as follows: crashed car: 0.802, person: 0.778, and car: 0.658. These values indicate moderate accuracy across all categories.
 In terms of efficiency, the average processing times per image were 61.64 ms for inference, 43.50 ms for preprocessing, and 3.51 ms for postprocessing.
 \begin{figure}[h]
     \centering
@@ -244,7 +240,7 @@ In terms of efficiency, the average processing times per image were 61.64 ms for
 \FloatBarrier
 
 \subsubsection{Linear Probing}
-The linear probing approach for RT-DETRv2 achieved an overall mAP@50 of \textbf{0.658}, with per-class results of crashed car – 0.766, car – 0.671, and person – 0.537. 
+The linear probing approach for RT-DETRv2 achieved an overall mAP@50 of \textbf{0.691}, with per-class results of crashed car: 0.766, car: 0.671, and person: 0.637. 
 While these results are lower than those obtained through full fine-tuning of RT-DETRv2 (which reached an mAP@50 of 0.746), 
 they still outperform the linear probing results of YOLOv11, confirming that RT-DETRv2 maintains a stronger baseline even without extensive training.
 \begin{figure}[h]
@@ -272,20 +268,62 @@ they still outperform the linear probing results of YOLOv11, confirming that RT-
 
 \subsection{RF-DETR}
 \subsubsection{Fine Tuning}
-The RF-DETR model achieved the best performance with an overall mAP@50 of \textbf{0.8238} and mAP@50-95 of 0.4322.
-At the class level, the model reached AP@50 scores of 0.8174 for the "Crashed car" class, 0.8050 for the "Person" class, and 0.8489 for the "Car" class, 
-indicating consistent accuracy across categories. In terms of efficiency, the average time per image including pre-processing, inference, and post-processing was
-approximately 152.53 ms (which is the highest amont all the tested models).
+The RF-DETR model achieved the best performance with an overall mAP@50 of \textbf{0.824} and mAP@50-95 of 0.432.
+At the class level, the model reached AP@50 scores of 0.817 for the "Crashed car" class, 0.805 for the "Person" class, and 0.849 for the "Car" class, 
+indicating consistent accuracy across categories. In terms of efficiency, the average time per image including preprocessing, inference, and postprocessing was
+approximately 152.53 ms (the highest among all tested models).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_CrashedCar_RFDETR.png}
+    \caption{RF-DETR Precision-Recall curve for "Crashed car" class at IoU=50 (Fine Tuning)}
+    \label{fig:my_label_1}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_Car_RFDETR.png}
+    \caption{RF-DETR Precision-Recall curve for "Car" class at IoU=50 (Fine Tunin)}
+    \label{fig:my_label_2}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\columnwidth]{images/PR_Curve_Person_RFDETR.png}
+    \caption{RF-DETR Precision-Recall curve for "Person" class at IoU=50 (Fine Tuning)}
+    \label{fig:my_label_3}
+\end{figure}
+\FloatBarrier
+
+\subsection{Summary}
+The RF-DETR model achieved the highest performance in terms of the mAP@50 metric, but it was significantly slower than all the other models.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{images/ResultsMAP50.png}
+    \caption{mAP@50 results across different models}
+    \label{fig:my_label_results_1}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{images/ResultsMilliseconds.png}
+    \caption{Average time in milliseconds to process an image across all models. These times include preprocessing, inference, and postprocessing.}
+    \label{fig:my_label_results_2}
+\end{figure}
+\FloatBarrier
 
 
 \subsection{Previously published evaluations}
 In a research article published on February 28, 2025 \cite{BangladeshStudyYOLO}, some researchers created a dataset consisting of 9,000 images manually annotated with bounding boxes representing accidents (i.e., our "Crashed Car" class).
-Seventy percent of these images were used to train YOLOv9, YOLOv10, and YOLOv11 with the goal of detecting accidents in the frames of video traffic management systems.
+Seventy percent of these images were used to train YOLOv9, YOLOv10, and YOLOv11 with the goal of detecting accidents in frames from video traffic management systems.
 An interesting result was achieved with YOLOv11, which obtained an Average Precision of 0.9940 at a 50\% IoU threshold. 
-This performance is better than ours (0.875 for the "Crashed Car" class in YOLOv11 fine-tuning), probably thanks to the larger dataset.
+This performance is better than ours (0.875 for the "Crashed Car" class in YOLOv11 fine-tuning), likely due to the larger dataset that includes a wider variety of contexts and conditions, as well as the use of a single class.
+
 \section{Conclusion}
-\textcolor{red}{Conclusion (5\%) Summarize your key results - what have you achieved? Are there some limitations in your work? Suggest ideas for 
-future extensions or new applications of your work.}
+Although RF-DETR achieved the best performance, it was very slow in our context (drone-based vision for road accident detection). 
+For this reason, the most suitable object detection model, considering the trade-off between accuracy and speed, is \textbf{YOLOv11}.
+While its results are lower than those of RF-DETR, they are still noteworthy and demonstrate that the system proposed in this paper is feasible.
+The fine-tuning approach achieved significantly better results compared to linear probing, so even though the training process is longer, it is worth the effort.
+A limitation of this study is certainly the dataset used; therefore, it is reasonable to assume that more robust and better results could be achieved by using a larger dataset. This represents an interesting direction for future work.
 
 
 \begin{thebibliography}{9}
@@ -326,6 +364,11 @@ arXiv preprint arXiv:2411.00201, October 2024. DOI:10.48550/arXiv.2411.00201.
 Ethan Qi Yang Chua and Jen Hong TAN.
 \textit{RT‑DETRv2 Explained in 8 Illustrations}.
 arXiv preprint arXiv:2509.01241, September 2025. DOI:10.48550/arXiv.2509.01241.
+
+\bibitem{RFDETRArchitecture1}
+Isaac Robinson, Peter Robicheaux, Matvei Popov, Deva Ramanan, and Neehar Peri.
+\textit{RF‑DETR: Neural Architecture Search for Real‑Time Detection Transformers}.
+arXiv preprint arXiv:2511.09554, submitted November 12, 2025. DOI:10.48550/arXiv.2511.09554.
 
 
 \bibitem{BangladeshStudyYOLO}

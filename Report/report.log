@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.9)  20 DEC 2025 15:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.9)  21 DEC 2025 15:12
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -298,9 +298,6 @@ LaTeX Warning: Label `fig:my_label' multiply defined.
 LaTeX Warning: Label `fig:my_label' multiply defined.
 
 
-LaTeX Warning: Label `DataAugmentationYOLO' multiply defined.
-
-
 LaTeX Warning: Label `fig:my_label_1' multiply defined.
 
 
@@ -308,6 +305,9 @@ LaTeX Warning: Label `fig:my_label_2' multiply defined.
 
 
 LaTeX Warning: Label `fig:my_label_3' multiply defined.
+
+
+LaTeX Warning: Label `DataAugmentationYOLO' multiply defined.
 
 )
 \openout1 = `report.aux'.
@@ -413,13 +413,13 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 12
  (C:\Users\bevia\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-<images/YOLOv11Architecture.png, id=107, 1443.3925pt x 870.25125pt>
+<images/YOLOv11Architecture.png, id=103, 1443.3925pt x 870.25125pt>
 File: images/YOLOv11Architecture.png Graphic file (type png)
 <use images/YOLOv11Architecture.png>
 Package pdftex.def Info: images/YOLOv11Architecture.png  used on input line 133.
 (pdftex.def)             Requested size: 239.39923pt x 144.32887pt.
  [2]
-<images/RTDetrv2Architecture.png, id=120, 990.70125pt x 333.245pt>
+<images/RTDetrv2Architecture.png, id=116, 990.70125pt x 333.245pt>
 File: images/RTDetrv2Architecture.png Graphic file (type png)
 <use images/RTDetrv2Architecture.png>
 Package pdftex.def Info: images/RTDetrv2Architecture.png  used on input line 155.
@@ -428,7 +428,10 @@ Package pdftex.def Info: images/RTDetrv2Architecture.png  used on input line 155
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<images/RFDetrArchitecture.png, id=122, 498.06075pt x 364.36125pt>
+
+LaTeX Warning: Citation `RFDETRArchitecture1' on page 3 undefined on input line 161.
+
+<images/RFDetrArchitecture.png, id=117, 498.06075pt x 364.36125pt>
 File: images/RFDetrArchitecture.png Graphic file (type png)
 <use images/RFDetrArchitecture.png>
 Package pdftex.def Info: images/RFDetrArchitecture.png  used on input line 177.
@@ -448,22 +451,22 @@ Underfull \hbox (badness 2035) in paragraph at lines 187--191
 \OT1/ptm/m/n/10 con quelli di: https://www.cell.com/heliyon/fulltext/S2405-
  []
 
-<images/PR_curve_YOLOV11.png, id=135, 650.43pt x 433.62pt>
+<images/PR_curve_YOLOV11.png, id=129, 650.43pt x 433.62pt>
 File: images/PR_curve_YOLOV11.png Graphic file (type png)
 <use images/PR_curve_YOLOV11.png>
 Package pdftex.def Info: images/PR_curve_YOLOV11.png  used on input line 203.
 (pdftex.def)             Requested size: 214.20154pt x 142.7973pt.
-<images/PR_curve_YOLOV11LB.png, id=136, 650.43pt x 433.62pt>
+<images/PR_curve_YOLOV11LB.png, id=130, 650.43pt x 433.62pt>
 File: images/PR_curve_YOLOV11LB.png Graphic file (type png)
 <use images/PR_curve_YOLOV11LB.png>
 Package pdftex.def Info: images/PR_curve_YOLOV11LB.png  used on input line 215.
 (pdftex.def)             Requested size: 214.20154pt x 142.7973pt.
-<images/PR_Curve_CrashedCar_RTDETRv2.png, id=137, 419.31656pt x 322.95656pt>
+<images/PR_Curve_CrashedCar_RTDETRv2.png, id=131, 419.31656pt x 322.95656pt>
 File: images/PR_Curve_CrashedCar_RTDETRv2.png Graphic file (type png)
 <use images/PR_Curve_CrashedCar_RTDETRv2.png>
 Package pdftex.def Info: images/PR_Curve_CrashedCar_RTDETRv2.png  used on input line 227.
 (pdftex.def)             Requested size: 163.79846pt x 126.15459pt.
-<images/PR_Curve_Car_RTDETRv2.png, id=138, 415.5525pt x 333.49594pt>
+<images/PR_Curve_Car_RTDETRv2.png, id=132, 415.5525pt x 333.49594pt>
 File: images/PR_Curve_Car_RTDETRv2.png Graphic file (type png)
 <use images/PR_Curve_Car_RTDETRv2.png>
 Package pdftex.def Info: images/PR_Curve_Car_RTDETRv2.png  used on input line 233.
@@ -471,7 +474,7 @@ Package pdftex.def Info: images/PR_Curve_Car_RTDETRv2.png  used on input line 23
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<images/PR_Curve_Person_RTDETRv2.png, id=139, 427.5975pt x 331.2375pt>
+<images/PR_Curve_Person_RTDETRv2.png, id=133, 427.5975pt x 331.2375pt>
 File: images/PR_Curve_Person_RTDETRv2.png Graphic file (type png)
 <use images/PR_Curve_Person_RTDETRv2.png>
 Package pdftex.def Info: images/PR_Curve_Person_RTDETRv2.png  used on input line 240.
@@ -480,12 +483,12 @@ Package pdftex.def Info: images/PR_Curve_Person_RTDETRv2.png  used on input line
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [4 <./images/PR_curve_YOLOV11.png> <./images/PR_curve_YOLOV11LB.png> <./images/PR_Curve_CrashedCar_RTDETRv2.png>]
-<images/PR_Cruve_CrashedCar_RTDETRv2_LB.png, id=150, 463.7325pt x 348.55219pt>
+<images/PR_Cruve_CrashedCar_RTDETRv2_LB.png, id=144, 463.7325pt x 348.55219pt>
 File: images/PR_Cruve_CrashedCar_RTDETRv2_LB.png Graphic file (type png)
 <use images/PR_Cruve_CrashedCar_RTDETRv2_LB.png>
 Package pdftex.def Info: images/PR_Cruve_CrashedCar_RTDETRv2_LB.png  used on input line 252.
 (pdftex.def)             Requested size: 163.79846pt x 123.11728pt.
-<images/PR_Curve_Car_RTDETRv2_LB.png, id=151, 429.10312pt x 332.74312pt>
+<images/PR_Curve_Car_RTDETRv2_LB.png, id=145, 429.10312pt x 332.74312pt>
 File: images/PR_Curve_Car_RTDETRv2_LB.png Graphic file (type png)
 <use images/PR_Curve_Car_RTDETRv2_LB.png>
 Package pdftex.def Info: images/PR_Curve_Car_RTDETRv2_LB.png  used on input line 258.
@@ -494,7 +497,7 @@ Package pdftex.def Info: images/PR_Curve_Car_RTDETRv2_LB.png  used on input line
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<images/PR_Curve_Person_RTDETRv2_LB.png, id=152, 406.51875pt x 343.2825pt>
+<images/PR_Curve_Person_RTDETRv2_LB.png, id=146, 406.51875pt x 343.2825pt>
 File: images/PR_Curve_Person_RTDETRv2_LB.png Graphic file (type png)
 <use images/PR_Curve_Person_RTDETRv2_LB.png>
 Package pdftex.def Info: images/PR_Curve_Person_RTDETRv2_LB.png  used on input line 265.
@@ -502,21 +505,21 @@ Package pdftex.def Info: images/PR_Curve_Person_RTDETRv2_LB.png  used on input l
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 305.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 305.
 
-Underfull \hbox (badness 1436) in paragraph at lines 320--323
+Underfull \hbox (badness 2828) in paragraph at lines 275--279
+ \OT1/ptm/m/it/10 1) Fine Tun-ing: [][][] \OT1/ptm/m/n/10 The RF-DETR model achieved the
+ []
+
+[5 <./images/PR_Curve_Car_RTDETRv2.png> <./images/PR_Curve_Person_RTDETRv2.png> <./images/PR_Cruve_CrashedCar_RTDETRv2_LB.png> <./images/PR_Curve_Car_RTDETRv2_LB.png> <./images/PR_Curve_Person_RTDETRv2_LB.png>]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 306.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 306.
+
+Underfull \hbox (badness 1436) in paragraph at lines 321--324
 \OT1/ptm/m/n/8 deltawab Hen-dawi. \OT1/ptm/m/it/8 Eval-u-at-ing the Evo-lu-tion of YOLO (You Only
  []
 
-[5
-pdfTeX warning (ext4): destination with the same identifier (name{cite.DataAugmentationYOLO}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.328 
-       <./images/PR_Curve_Car_RTDETRv2.png> <./images/PR_Curve_Person_RTDETRv2.png> <./images/PR_Cruve_CrashedCar_RTDETRv2_LB.png> <./images/PR_Curve_Car_RTDETRv2_LB.png> <./images/PR_Curve_Person_RTDETRv2_LB.png>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -529,6 +532,11 @@ Before submitting the final camera ready copy, remember to:
  process uses the appropriate paper size.
 
 [6
+pdfTeX warning (ext4): destination with the same identifier (name{cite.DataAugmentationYOLO}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.340 \end{document}
+                    
 
 ] (report.aux)
  ***********
@@ -537,23 +545,26 @@ L3 programming layer <2025-11-06>
  ***********
 
 
+LaTeX Warning: There were undefined references.
+
+
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: B1323AEB24CB0E3430E08B5B80C98D5F;2475.
+(rerunfilecheck)             Checksum: 539DAE191A871F3738B329765CB74FC1;2334.
  ) 
 Here is how much of TeX's memory you used:
- 11076 strings out of 467871
- 183059 string characters out of 5418376
+ 11074 strings out of 467871
+ 183019 string characters out of 5418376
  624247 words of memory out of 5000000
- 39786 multiletter control sequences out of 15000+600000
+ 39785 multiletter control sequences out of 15000+600000
  661468 words of font info for 97 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,8n,79p,387b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,8n,79p,387b,456s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/bevia/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/bevia/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/bevia/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/bevia/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/bevia/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on report.pdf (6 pages, 876938 bytes).
+Output written on report.pdf (6 pages, 877831 bytes).
 PDF statistics:
- 210 PDF objects out of 1000 (max. 8388607)
- 48 named destinations out of 1000 (max. 500000)
- 232 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 206 PDF objects out of 1000 (max. 8388607)
+ 47 named destinations out of 1000 (max. 500000)
+ 224 words of extra memory for PDF output out of 10000 (max. 10000000)
 

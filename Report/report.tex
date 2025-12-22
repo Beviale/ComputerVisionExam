@@ -171,7 +171,7 @@ the input image. Unlike conventional CNNs that construct hierarchical feature py
 representation. These features are then processed by a transformer-based encoder-decoder equipped with deformable attention.
 Finally, the decoder leverages learned object queries to predict all objects in parallel, removing the need for anchor boxes or 
 non-maximum suppression.\\\
-In this case, the “Nano” version of the model was selected as the most appropriate choice for our objectives.
+Also in this case, the “Nano” version of the model was selected as the most appropriate choice for our objectives.
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.75\columnwidth]{images/RFDetrArchitecture.png}
@@ -244,7 +244,7 @@ In terms of efficiency, the average processing times per image were 61.64 ms for
 \FloatBarrier
 
 \subsubsection{Linear Probing}
-The linear probing approach for RT-DETRv2 achieved an overall mAP@50 of 0.\textbf{0.658}, with per-class results of crashed car – 0.766, car – 0.671, and person – 0.537. 
+The linear probing approach for RT-DETRv2 achieved an overall mAP@50 of \textbf{0.658}, with per-class results of crashed car – 0.766, car – 0.671, and person – 0.537. 
 While these results are lower than those obtained through full fine-tuning of RT-DETRv2 (which reached an mAP@50 of 0.746), 
 they still outperform the linear probing results of YOLOv11, confirming that RT-DETRv2 maintains a stronger baseline even without extensive training.
 \begin{figure}[h]
@@ -270,18 +270,19 @@ they still outperform the linear probing results of YOLOv11, confirming that RT-
 
 
 
-
-
-
 \subsection{RF-DETR}
 \subsubsection{Fine Tuning}
+The RF-DETR model achieved the best performance with an overall mAP@50 of \textbf{0.8238} and mAP@50-95 of 0.4322.
+At the class level, the model reached AP@50 scores of 0.8174 for the "Crashed car" class, 0.8050 for the "Person" class, and 0.8489 for the "Car" class, 
+indicating consistent accuracy across categories. In terms of efficiency, the average time per image including pre-processing, inference, and post-processing was
+approximately 152.53 ms (which is the highest amont all the tested models).
 
-\subsubsection{Linear Probing}
 
-
-\subsection{Previously published comparisons}
-
-
+\subsection{Previously published evaluations}
+In a research article published on February 28, 2025 \cite{BangladeshStudyYOLO}, some researchers created a dataset consisting of 9,000 images manually annotated with bounding boxes representing accidents (i.e., our "Crashed Car" class).
+Seventy percent of these images were used to train YOLOv9, YOLOv10, and YOLOv11 with the goal of detecting accidents in the frames of video traffic management systems.
+An interesting result was achieved with YOLOv11, which obtained an Average Precision of 0.9940 at a 50\% IoU threshold. 
+This performance is better than ours (0.875 for the "Crashed Car" class in YOLOv11 fine-tuning), probably thanks to the larger dataset.
 \section{Conclusion}
 \textcolor{red}{Conclusion (5\%) Summarize your key results - what have you achieved? Are there some limitations in your work? Suggest ideas for 
 future extensions or new applications of your work.}
@@ -326,10 +327,11 @@ Ethan Qi Yang Chua and Jen Hong TAN.
 \textit{RT‑DETRv2 Explained in 8 Illustrations}.
 arXiv preprint arXiv:2509.01241, September 2025. DOI:10.48550/arXiv.2509.01241.
 
-\bibitem{RFDETRArchitecture1}
-Isaac Robinson, Peter Robicheaux, Matvei Popov, Deva Ramanan, and Neehar Peri.
-\textit{RF‑DETR: Neural Architecture Search for Real‑Time Detection Transformers}.
-arXiv preprint arXiv:2511.09554, November 2025. DOI: 10.48550/arXiv.2511.09554.
+
+\bibitem{BangladeshStudyYOLO}
+Md Shamsul Arefin, Md Ibrahim Shikder Mahin, and Farzana Akter Mily.
+\newblock “Real‑time rapid accident detection for optimizing road safety in Bangladesh.”
+\newblock \emph{Heliyon}, vol. 11, no. 4, article e42432, Feb. 28, 2025, Open Access.
 
 \end{thebibliography}
 

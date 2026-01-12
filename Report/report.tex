@@ -51,7 +51,7 @@ detection systems, it becomes possible to deliver reliable, real-time data to em
 reports and improving the overall efficiency of rescue operations. \\\\\
 Currently, there are several real-time object recognition models, and each company or academic institution that develops 
 them claims their model represents the current state of the art. However, these claims need to be independently verified. 
-This study is important because we evaluate three well-known models in a field that is both useful and interesting (Dron Vision for Road Accodents), where 
+This study is important because we evaluate three well-known models in a field that is both useful and interesting (Dron Vision for Road Accidents), where 
 the trade-off between accuracy and efficiency is crucial.\\\
 This study also investigates not only the fine-tuning of these models but also linear probing (i.e.,
 freezing all the layers of the model except the last one (the head), which is responsible for making predictions) 
@@ -68,14 +68,14 @@ energy consumption.
 Fortunately, also the use of object recognition models on UAVs (Unmanned Aerial Vehicles) has significantly increased in recent years,
 thanks to the availability of specialized datasets containing hundreds of thousands of frames captured by drones. 
 Among these, one of the most popular is VisDrone \cite{VisDrone}. VisDrone is a dataset for computer vision research in
-aerial scenarios. It was designed to support tasks such as: object recognition, Object Tracking, Multi-Object Tracking, and 
+aerial scenarios. It was designed to support tasks such as: Object Recognition, Object Tracking, Multi-Object Tracking, and 
 Video Object Recognition. The dataset includes over 250,000 images and video frames captured by drones in real-world environments with
 annotations for objects such as pedestrians, cars, bicycles, buses, trucks, and more. There are 
 complex scenes with variations in viewing angles, lighting conditions, and object density, 
 reflecting the challenges of aerial imagery.\\\
 Several computer vision algorithms have been tested on drones for traffic monitoring and post-incident scene analysis.
 For example, Muhammad Hanzla, Shuja Ali, and Ahmad Jalal \cite{SmartTrafficMonitoring} tested a traffic monitoring system 
-using YOLOv5 for object recognition and the Kalman Filter to ensure temporal continuity in car tracking. 
+using YOLOv5 for object detection and the Kalman Filter to ensure temporal continuity in car tracking. 
 They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\%.
 
 \section{Data}
@@ -103,8 +103,8 @@ The library \cite{DataAugmentationYOLO} provided by Ultralytics for YOLOv11 alre
 some operations are applied to each image retrieved from the training dataset and passed as input to the model during training. For simplicity, the default data augmentation values were used 
 (for example, brightness adjustment with a probability of 40\% or translation with a probability of 10\%), 
 with the only customization being the \emph{close-mosaic} parameter.\\\
-Also the library provided by Roboflow for RF-DETR already includes data augmentation operations. In this case as well, the decision to keep the default values was chosen.
-The RT-DETRv2 implementation used (provided by the Hugging Face library) does not include any data augmentation operations by default, which could pose a problem for ensuring a correct and fair comparison.
+Also the library provided by Roboflow for RF-DETR already includes data augmentation operations. In this case as well, the decision was to keep the default values.
+The RT-DETRv2 implementation used (provided by the HuggingFace library) does not include any data augmentation operations by default, which could pose a problem for ensuring a correct and fair comparison.
 For this reason, we decided to train it also with the \emph{Albumentations} library. Albumentations is a fast and flexible image augmentation library widely used in computer vision tasks. 
 It provides a rich set of transformations such as rotations, flips, color adjustments, and geometric distortions, which improve model robustness and generalization.
 

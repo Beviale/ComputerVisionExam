@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1767947320.51656 "c:/Users/bevia/Documents/GitHub/ComputerVisionExam/Report/report.tex" "report.pdf" "report" 1767947325.12508 0
+["pdflatex"] 1768203906.23986 "c:/Users/bevia/Documents/GitHub/ComputerVisionExam/Report/report.tex" "report.pdf" "report" 1768203909.43981 0
   "C:/Users/bevia/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1766238784 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/bevia/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1765321210 13333511 b3887d4292313da22651469e94033122 ""
   "C:/Users/bevia/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -80,7 +80,7 @@
   "C:/Users/bevia/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfilecheck.sty" 1751104012 9684 a33a14b82ce60d6e77cb9be689d79ee6 ""
   "C:/Users/bevia/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/bevia/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "c:/Users/bevia/Documents/GitHub/ComputerVisionExam/Report/report.tex" 1767947316 27498 cd23ec8aa2190707f4d58a7a4018cb8c ""
+  "c:/Users/bevia/Documents/GitHub/ComputerVisionExam/Report/report.tex" 1768203905 27488 4dba19a25f33135c4e84c154a76fc064 ""
   "images/PR_Cruve_CrashedCar_RTDETRv2_LB.png" 1766240003 26921 ff257e03d7ee4e1318968ecbac403dfb ""
   "images/PR_Curve_Car_RFDETR.png" 1767947091 22803 3ff0acb94c9ae9510b40a6f66f541228 ""
   "images/PR_Curve_Car_RTDETRv2.png" 1766238255 33903 c2e5eef542edb55ecf6dc16e66d697f0 ""
@@ -97,9 +97,9 @@
   "images/ResultsMAP50.png" 1767947091 32494 04cfecd25ccc8a8fdaebfaf3a42b4a54 ""
   "images/ResultsMilliseconds.png" 1767947091 33088 bdf4739d85e6489bdc13c952ec28add8 ""
   "images/YOLOv11Architecture.png" 1766179510 107856 e8bf03b8daf31a55fef172bbd158e8de ""
-  "report.aux" 1767947324 8234 798686e2f6d7311b4966077b0416b981 "pdflatex"
-  "report.out" 1767947324 2427 689d4ea39b9eb96784b36d6b8292ceb6 "pdflatex"
-  "report.tex" 1767947316 27498 cd23ec8aa2190707f4d58a7a4018cb8c ""
+  "report.aux" 1768203909 8234 1af67f31dac089b0bb57b2aadaa033f4 "pdflatex"
+  "report.out" 1768203909 2427 689d4ea39b9eb96784b36d6b8292ceb6 "pdflatex"
+  "report.tex" 1768203905 27488 4dba19a25f33135c4e84c154a76fc064 ""
   (generated)
   "report.aux"
   "report.log"

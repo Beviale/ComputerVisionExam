@@ -9,7 +9,7 @@
 
 
 
-\title{Drone Vision for Road Accidents: Evaluation of State-of-the-Art Real-Time Object Detection Models}
+\title{Drone Vision for Road Accidents: Evaluation of State-of-the-Art Real-Time Object Recognition Models}
 \author{Alessandro Bevilacqua}
 \date{\today}
 
@@ -20,7 +20,7 @@
 \begin{abstract}
 The increasing use of drones in civil applications has created new opportunities for traffic monitoring and emergency response.
 This paper explores the integration of computer vision techniques to enable automated detection and analysis of road accidents using drones.
-We first conducted a comparative evaluation of several State-Of-The-Art (SOTA) Real-Time object detection models to identify architectures that 
+We first conducted a comparative evaluation of several State-Of-The-Art (SOTA) Real-Time object recognition models to identify architectures that 
 offer the best trade-off between accuracy and inference speed under limited computational resources. Based on this assessment,
 RT-DETRv2, RF-DETR, and YOLOv11 were selected as the most suitable models. These models, pre-trained on the large-scale COCO 
 dataset, were then fine-tuned on a custom dataset comprising three target classes: crashed car, person, and car, to adapt 
@@ -29,7 +29,7 @@ recognize critical elements in accident scenarios. Experimental results confirm 
 while also highlighting challenges posed by real-world conditions such as occlusions, debris, and complex backgrounds. 
 Despite these limitations and the small training dataset, the study demonstrates the potential of lightweight vision-based solutions for rapid and automated 
 accident detection, paving the way for future optimizations and practical implementations in emergency scenarios. 
-The comparison of the three state-of-the-art object detection models indicates that YOLOv11 offers the best balance between 
+The comparison of the three state-of-the-art object recognition models indicates that YOLOv11 offers the best balance between 
 accuracy and efficiency (mAP@50: 0.734, inference: 19.01 ms). Although RF-DETR slightly outperforms YOLOv11 on the mAP@50 metric (0.824), its significantly slower 
 processing speed (152.53 ms) makes YOLOv11 the more practical choice.
 \end{abstract}
@@ -37,7 +37,7 @@ processing speed (152.53 ms) makes YOLOv11 the more practical choice.
 
 
 \section{Introduction}
-In recent years, innovation in object detection algorithms has focused not only on improving accuracy but also on enhancing 
+In recent years, innovation in object recognition algorithms has focused not only on improving accuracy but also on enhancing 
 efficiency, with the goal of developing systems capable of operating in real-time and at high frame rates (FPS). This study
 aims to evaluate the feasibility of using state-of-the-art models that deliver top performance in the context of road accident
 detection. The objective is to determine whether it is possible to create a drone-based system for automatically detecting 
@@ -49,7 +49,7 @@ accident, and the information provided is often inaccurate or incomplete due to 
 events. This uncertainty can delay response times and hinder effective resource allocation. By leveraging automated drone-based
 detection systems, it becomes possible to deliver reliable, real-time data to emergency teams, reducing dependency on human
 reports and improving the overall efficiency of rescue operations. \\\\\
-Currently, there are several real-time object detection models, and each company or academic institution that develops 
+Currently, there are several real-time object recognition models, and each company or academic institution that develops 
 them claims their model represents the current state of the art. However, these claims need to be independently verified. 
 This study is important because we evaluate three well-known models in a field that is both useful and interesting (Dron Vision for Road Accodents), where 
 the trade-off between accuracy and efficiency is crucial.\\\
@@ -61,21 +61,21 @@ Fine-tuning proved to be necessary for this dataset and task.
 
 
 \section{Related Work}
-Academic research on object detection models in the automotive domain primarily focuses on traffic sign, vehicle, and pedestrian recognition systems for autonomous driving.
+Academic research on object recognition models in the automotive domain primarily focuses on traffic sign, vehicle, and pedestrian recognition systems for autonomous driving.
 While cars can accommodate powerful hardware
 (especially GPUs), the same cannot be said for drones, which face strict constraints in terms of weight, size, and 
 energy consumption.
-Fortunately, also the use of object detection models on UAVs (Unmanned Aerial Vehicles) has significantly increased in recent years,
+Fortunately, also the use of object recognition models on UAVs (Unmanned Aerial Vehicles) has significantly increased in recent years,
 thanks to the availability of specialized datasets containing hundreds of thousands of frames captured by drones. 
 Among these, one of the most popular is VisDrone \cite{VisDrone}. VisDrone is a dataset for computer vision research in
-aerial scenarios. It was designed to support tasks such as: Object Detection, Object Tracking, Multi-Object Tracking, and 
-Video Object Detection. The dataset includes over 250,000 images and video frames captured by drones in real-world environments with
+aerial scenarios. It was designed to support tasks such as: object recognition, Object Tracking, Multi-Object Tracking, and 
+Video Object Recognition. The dataset includes over 250,000 images and video frames captured by drones in real-world environments with
 annotations for objects such as pedestrians, cars, bicycles, buses, trucks, and more. There are 
 complex scenes with variations in viewing angles, lighting conditions, and object density, 
 reflecting the challenges of aerial imagery.\\\
 Several computer vision algorithms have been tested on drones for traffic monitoring and post-incident scene analysis.
 For example, Muhammad Hanzla, Shuja Ali, and Ahmad Jalal \cite{SmartTrafficMonitoring} tested a traffic monitoring system 
-using YOLOv5 for object detection and the Kalman Filter to ensure temporal continuity in car tracking. 
+using YOLOv5 for object recognition and the Kalman Filter to ensure temporal continuity in car tracking. 
 They achieved a mean detection accuracy of 98.5\% and a mean tracking accuracy of 90.9\%.
 
 \section{Data}
@@ -91,7 +91,7 @@ and news footage. Selection prioritized clear, detailed images showing accident 
 Special attention was given to balancing different accident types (rear-end collisions, road departures, rollovers, and frontal/side impacts), each with distinct visual 
 features. Data sources included Google Images (queries such as ‘car crash,’ ‘car crash caught by drone’) and YouTube.\\\
 The dataset was split into three parts: train (80\%), test (10\%), and validation (10\%).\\\
-The bounding box format was adapted for each object detection model:
+The bounding box format was adapted for each object recognition model:
 \begin{itemize}
     \item YOLOv11: The YOLO standard \cite{YOLOformat} by Ultralytics requires a .txt file for each image, containing one row per object in the following format: "class\_id x\_center y\_center width height".
     \item RT-DETRv2: It uses the COCO format \cite{COCOformat}. To make the .txt files created for YOLOv11 compatible with this model, a class named \emph{CocoFormatDataset} was implemented. 
@@ -110,7 +110,7 @@ It provides a rich set of transformations such as rotations, flips, color adjust
 
 \section{Methods}
 \subsection{YOLOv11}
-The YOLO framework revolutionized object detection by introducing a unified neural network architecture that
+The YOLO framework revolutionized object recognition by introducing a unified neural network architecture that
 simultaneously handles both bounding box regression and object classification tasks. This integrated approach
 marked a significant departure from traditional two-stage detection methods, offering end-to-end training capabilities
 through its fully differentiable design.\\\
@@ -135,7 +135,7 @@ balance between accuracy and computational efficiency, resulting in faster infer
 \end{figure}
 
 \subsection{RT-DETRv2}
-The introduction of DETR (DEtection TRansformer) represented a major paradigm shift in object detection. 
+The introduction of DETR (DEtection TRansformer) represented a major paradigm shift in object recognition. 
 Instead of relying on traditional anchor-based methods, DETR reformulated detection as a set prediction task, 
 leveraging global attention and bipartite matching to directly generate object queries. While this approach is 
 conceptually elegant, it suffers from slow convergence and struggles with small objects due to its dependence on 
@@ -157,8 +157,8 @@ The decoder is composed of six sequential blocks. These blocks process query emb
 \end{figure}
 
 \subsection{RF-DETR}
-RF-DETR is an object detection model developed by Roboflow \cite{RFDETRArchitecture1}. It is the most recent among all models tested in this comparison, having been introduced only a few months ago.\\\
-RF-DETR was designed to overcome the limitations of both Vision-Language Models (VLMs) and standard object detection models. VLMs, such as GroundingDINO,
+RF-DETR is an object recognition model developed by Roboflow \cite{RFDETRArchitecture1}. It is the most recent among all models tested in this comparison, having been introduced only a few months ago.\\\
+RF-DETR was designed to overcome the limitations of both Vision-Language Models (VLMs) and standard object recognition models. VLMs, such as GroundingDINO,
 are highly general and powerful but computationally heavy, slow, and unsuitable for real-time applications. 
 On the other hand, traditional detectors like YOLO are fast and efficient but often over-specialized 
 for benchmarks like COCO, resulting in poor generalization to new domains. RF-DETR combines the strengths of both approaches: 
@@ -320,7 +320,7 @@ This performance is better than ours (0.875 for the "Crashed Car" class in YOLOv
 
 \section{Conclusion}
 Although RF-DETR achieved the best performance, it was very slow in our context (drone-based vision for road accident detection). 
-For this reason, the most suitable object detection model, considering the trade-off between accuracy and speed, is \textbf{YOLOv11}.
+For this reason, the most suitable object recognition model, considering the trade-off between accuracy and speed, is \textbf{YOLOv11}.
 While its results are lower than those of RF-DETR, they are still noteworthy and demonstrate that the system proposed in this paper is feasible.
 The fine-tuning approach achieved significantly better results compared to linear probing, so even though the training process is longer, it is worth the effort.
 A limitation of this study is certainly the dataset used; therefore, it is reasonable to assume that more robust and better results could be achieved by using a larger dataset. This represents an interesting direction for future work.
@@ -340,7 +340,7 @@ Muhammad Hanzla, Shuja Ali, Ahmad Jalal.
 
 
 \bibitem{YOLOformat}
-Object Detection Datasets Overview - YOLO Format.\\\
+object recognition Datasets Overview - YOLO Format.\\\
 Available at: \url{https://docs.ultralytics.com/datasets/detect/}
 
 \bibitem{COCOformat}

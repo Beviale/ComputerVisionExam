@@ -51,7 +51,7 @@ detection systems, it becomes possible to deliver reliable, real-time data to em
 reports and improving the overall efficiency of rescue operations. \\\\\
 Currently, there are several real-time object recognition models, and each company or academic institution that develops 
 them claims their model represents the current state of the art. However, these claims need to be independently verified. 
-This study is important because we evaluate three well-known models in a field that is both useful and interesting (Dron Vision for Road Accidents), where 
+This study is important because we evaluate three well-known models in a field that is both highly relevant and challenging (Dron Vision for Road Accidents), where 
 the trade-off between accuracy and efficiency is crucial.\\\
 This study also investigates not only the fine-tuning of these models but also linear probing (i.e.,
 freezing all the layers of the model except the last one (the head), which is responsible for making predictions) 
@@ -145,7 +145,7 @@ and other refinements to achieve real-time performance without anchor heuristics
 The RT-DETRv2 architecture can be divided into five main components: the CNN backbone, hybrid encoder, denoising task, query selection, and decoder \cite{RTDETRv2Architecture1}. \\\
 We selected the smallest version of the model which is based on the ResNet18 backbone.\\\
 The hybrid encoder is composed of an encoder and multiple fusion pathways. Unlike applying attention across all scales, the encoder focuses self-attention exclusively on the lowest-resolution feature map, which carries the richest semantic information.\\\
-When the denoising task is enabled, the model takes certain ground truth images and labels and deliberately alters 
+When the denoising task is enabled, the model takes certain ground truth bounding boxes and labels and deliberately alters 
 them slightly to create denoising queries. The denoising queries remove the need for matching since they directly 
 correlate to the ground truth bounding boxes and labels. The denoising queries will have their own loss computed separately from the main queries.\\\
 The decoder is composed of six sequential blocks. These blocks process query embeddings, query bounding boxes, encoder outputs, and attention masks as inputs, and produce predictions for object classes and bounding boxes as outputs.
@@ -192,7 +192,7 @@ All other parameters were either left at their default values or configured acco
 \subsubsection{Fine Tuning}
 After fine-tuning, the model achieved a precision of 0.799, a recall of 0.670, and an overall mAP@50 of \textbf{0.734}, while the stricter metric mAP@50–95 reached 0.379.
 Looking at per-class results, the model performed best on the “crashed car” category with an AP@50 of 0.875, followed by “car” at 0.710, and “person” at 0.617.
-The average processing times were as follows: preprocessing took 8.56 ms, inference 8.33 ms, loss computation 0.0012 ms, and postprocessing 2.12 ms, confirming that the model operates efficiently in near real-time conditions.
+The average processing times were as follows: preprocessing took 8.56 ms, inference 8.33 ms, loss computation 0.0012 ms, and postprocessing 2.12 ms, confirming that the model operates efficiently in real-time conditions.
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.85\columnwidth]{images/PR_curve_YOLOV11.png}
@@ -216,7 +216,7 @@ detection.
 
 \subsection{RT-DETRv2}
 \subsubsection{Fine Tuning}
-The model, using the \emph{Albumentations} library for slight data augmentation, achieved an overall mAP@50 of \textbf{0.746}, with per-class performance as follows: crashed car: 0.802, person: 0.778, and car: 0.658. These values indicate moderate accuracy across all categories.
+The model, using the \emph{Albumentations} library for slight data augmentation, achieved an overall mAP@50 of \textbf{0.746}, with per-class performance as follows: crashed car - 0.802, person - 0.778, and car - 0.658. These values indicate moderate accuracy across all categories.
 In terms of efficiency, the average processing times per image were 61.64 ms for inference, 43.50 ms for preprocessing, and 3.51 ms for postprocessing.
 \begin{figure}[h]
     \centering
